@@ -9,7 +9,10 @@
       {% endif %}
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="{{ project_url | escape }}" target="_blank" rel="noopener noreferrer">{{ project.title | escape }}</a></h3>
-        <div class="project-card__description">{{ project.excerpt | markdownify }}</div>
+        <div class="project-card__description">
+          {% if project.award %}{{ project.award | markdownify }}{% endif %}
+          {{ project.excerpt | markdownify }}
+        </div>
         <a class="project-card__link" href="{{ project_url | escape }}" target="_blank" rel="noopener noreferrer">{{ project.link_label | default: "View project" | escape }} <span aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
