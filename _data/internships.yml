@@ -1,0 +1,19 @@
+- company: OMRON SINIC X Corporation
+  role: Research Intern, Multimodal AI & Robot Learning
+  period: Oct 2025 – Aug 2026
+  location: Tokyo, Japan
+  logo: /images/internships/omron-sinic-x.jpg
+  logo_theme: sinic-x
+  contributions:
+    - Built a zero-shot manipulation system for simulated robots and developed methods to rank candidate grasps and motion plans.
+    - Designed controlled experiments to pinpoint where tasks failed, from recognizing the target object to placing it.
+
+- company: Capula Investment Management LLP
+  role: Trading and Research Summer Analyst
+  period: Jun–Aug 2025
+  location: London, UK and Tokyo, Japan
+  logo: /images/internships/capula.svg
+  logo_theme: capula
+  contributions:
+    - Built a reusable Jupyter notebook with Python and pandas so the team could rerun analyses and refresh charts as new data arrived.
+    - Analyzed trading patterns in short-term funding markets and presented the findings to traders and researchers.
