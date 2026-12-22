@@ -276,10 +276,8 @@ defaults:
       path: ""
       type: portfolio
     values:
-      layout: single
+      layout: project
       author_profile: true
-      share: true
-      comment: true
   # _talks
   - scope:
       path: ""

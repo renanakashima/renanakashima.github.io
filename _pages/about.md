@@ -17,9 +17,14 @@ I received my B.Eng. from the [University of Tokyo](https://www.u-tokyo.ac.jp/en
 
 Outside the lab, you'll likely find me at an opera or classical music concert.
 
+<section class="home-projects" id="publications" aria-labelledby="publications-title">
+  <h2 id="publications-title">Publications</h2>
+  {% include project-list.html items=site.publications level=3 %}
+</section>
+
 <section class="home-projects" id="projects" aria-labelledby="projects-title">
   <h2 id="projects-title">Projects</h2>
-  {% include project-list.html %}
+  {% include project-list.html items=site.portfolio summaries=site.data.project_summaries level=3 %}
 </section>
 
 

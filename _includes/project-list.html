@@ -1,20 +1,41 @@
-<div class="project-list">
-  {% for project in site.portfolio %}
-    {% assign project_url = project.link | default: project.url | relative_url %}
-    <article class="project-card{% unless project.image %} project-card--text-only{% endunless %}">
-      {% if project.image %}
-        <a class="project-card__image" href="{{ project_url | escape }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-          <img src="{{ project.image | relative_url | escape }}" alt="{{ project.image_alt | default: project.title | escape }}" loading="lazy" decoding="async">
-        </a>
+{% assign items = include.items %}
+{% if include.summaries %}
+  {% assign items = items | concat: include.summaries %}
+{% endif %}
+{% assign items = items | sort: 'order' %}
+{% assign heading = include.level | default: 2 %}
+{% if items.size > 0 %}
+  <div class="project-list">
+    {% for project in items %}
+      {% assign resource = project.link | strip %}
+      {% if resource != empty %}
+        {% assign resource = resource | relative_url | escape %}
       {% endif %}
-      <div class="project-card__body">
-        <h3 class="project-card__title"><a href="{{ project_url | escape }}" target="_blank" rel="noopener noreferrer">{{ project.title | escape }}</a></h3>
-        <div class="project-card__description">
-          {% if project.award %}{{ project.award | markdownify }}{% endif %}
-          {{ project.excerpt | markdownify }}
+      <article class="project-card{% unless project.image %} project-card--text-only{% endunless %}">
+        {% if project.image %}
+          {% include project-image.html entry=project thumbnail=true %}
+        {% endif %}
+        <div class="project-card__body">
+          <div class="project-card__meta">{{ project.institution | escape }} · {{ project.year }}</div>
+          <h{{ heading }} class="project-card__title">
+            {% if resource != empty %}
+              <a href="{{ resource }}" target="_blank" rel="noopener noreferrer">{{ project.title | escape }}</a>
+            {% else %}
+              {{ project.title | escape }}
+            {% endif %}
+          </h{{ heading }}>
+          {% if project.collection == 'publications' and project.publication_authors %}
+            {% include publication-byline.html authors=project.publication_authors %}
+          {% endif %}
+          <div class="project-card__description">
+            {% if project.award %}{{ project.award | markdownify }}{% endif %}
+            {{ project.excerpt | markdownify }}
+          </div>
+          {% if resource != empty and project.link_label %}
+            <a class="project-card__link" href="{{ resource }}" target="_blank" rel="noopener noreferrer">{{ project.link_label | escape }} <span aria-hidden="true">→</span></a>
+          {% endif %}
         </div>
-        <a class="project-card__link" href="{{ project_url | escape }}" target="_blank" rel="noopener noreferrer">{{ project.link_label | default: "View project" | escape }} <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </article>
-  {% endfor %}
-</div>
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}

@@ -1,4 +1,4 @@
-/* Project cards shared by the homepage and the projects archive. */
+/* Research cards shared by the homepage and the two archives. */
 .home-projects {
   margin-top: 2.5em;
   scroll-margin-top: 6rem;
@@ -6,41 +6,117 @@
 
 .project-list {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-top: 1.25rem;
+}
+
+.project-list,
+.project-detail {
+  --project-link: #00647b;
+
+  [data-theme="dark"] & {
+    --project-link: #7edbf0;
+  }
+
+  a,
+  a:visited {
+    color: var(--project-link);
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover {
+    color: var(--global-text-color);
+  }
+}
+
+.project-media {
+  position: relative;
+  container-type: inline-size;
+
+  a.venue-tag {
+    position: absolute;
+    top: -0.5rem;
+    left: -0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.25em 0.55em;
+    border: 1px solid #fff5ea;
+    border-radius: 999px;
+    background: #ffdfd5;
+    color: #632936;
+    box-shadow: 0 2px 6px rgba(49, 20, 32, 0.22);
+    font-size: 0.6rem;
+    font-size: clamp(10px, 6cqi, 0.6rem);
+    line-height: 1.25;
+    font-weight: 700;
+    text-decoration: none;
+
+    span {
+      color: #ac4150;
+      font-size: 1em;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: #4c1726;
+      background: #fff1e8;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--project-link);
+      outline-offset: 3px;
+    }
+  }
 }
 
 .project-card {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
   gap: 1.25rem;
   padding: 1.25rem;
   border: 1px solid var(--global-border-color);
+  border-color: color-mix(in srgb, var(--global-text-color) 20%, transparent);
   border-radius: 12px;
   background: var(--global-bg-color);
 
   &__image {
-    display: block;
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
     border-radius: 6px;
 
     img {
       display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 2940 / 1472;
+      min-width: 0;
+      max-height: 13rem;
       object-fit: contain;
+      border-radius: 5px;
+    }
+
+    img[src$=".svg"] {
+      width: 100%;
+      background: #fbfaf6;
     }
   }
 
+  &__meta {
+    font-size: 0.76em;
+    line-height: 1.4;
+    margin-bottom: 0.35rem;
+    color: color-mix(in srgb, var(--global-text-color) 80%, var(--global-bg-color));
+  }
+
   &__title {
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.35rem;
     font-size: 1.05em;
     line-height: 1.35;
+    text-wrap: balance;
 
-    a,
-    a:visited {
+    a:not(:hover) {
       color: var(--global-text-color);
       text-decoration: none;
     }
@@ -49,9 +125,14 @@
   &__description {
     font-size: 0.85em;
     line-height: 1.6;
+    text-wrap: pretty;
 
-    p {
+    & > p {
       margin: 0 0 0.8rem;
+    }
+
+    &:last-child > p:last-child {
+      margin-bottom: 0;
     }
   }
 
@@ -61,16 +142,95 @@
   }
 
   a:focus-visible {
-    outline: 2px solid var(--global-link-color);
+    outline: 2px solid var(--project-link);
     outline-offset: 4px;
   }
 
   &--text-only {
     grid-template-columns: minmax(0, 1fr);
+    border: 0;
+    padding: 0;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 650px) {
     grid-template-columns: minmax(0, 1fr);
-    padding: 1rem;
+
+    &:not(.project-card--text-only) {
+      padding: 1rem;
+    }
+
+    .project-media {
+      width: 100%;
+      max-width: 21rem;
+      justify-self: center;
+    }
+  }
+}
+
+.publication-byline {
+  color: color-mix(in srgb, var(--global-text-color) 85%, var(--global-bg-color));
+  font-size: 0.8em;
+  line-height: 1.55;
+  margin-bottom: 0.65rem;
+  text-wrap: pretty;
+
+  span {
+    white-space: nowrap;
+  }
+
+  sup {
+    color: var(--global-text-color);
+    font-weight: 600;
+    margin-left: 0.08em;
+  }
+}
+
+.project-detail {
+  max-width: 40em;
+  margin-top: 0.75em;
+
+  .project-media {
+    margin: 2rem 0 1.5rem;
+
+    img {
+      display: block;
+      border-radius: 6px;
+    }
+  }
+
+  figure {
+    margin: 1.5em 0;
+  }
+
+  video {
+    display: block;
+    max-width: 100%;
+    max-height: 25rem;
+    margin: 0 auto;
+  }
+
+  figcaption {
+    color: inherit;
+    font-size: 0.8em;
+    margin-top: 0.5rem;
+  }
+
+  table {
+    width: 100%;
+    font-size: 0.85em;
+  }
+
+  th {
+    background: var(--global-bg-color);
+  }
+}
+
+.project-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+
+  img {
+    width: 100%;
   }
 }

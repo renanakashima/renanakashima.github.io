@@ -1,9 +1,13 @@
 # Ignore the contents of the _site directory and other cache directories
 _site/
 .sass-cache/
+.jekyll-metadata
 
 # Ignore the directory for local files during development
 local/
+
+# Keep the commented workshop summaries out of the public repository.
+/_data/project_summaries.yml
 
 # Ignore the Gemfile that is generated
 Gemfile.lock
