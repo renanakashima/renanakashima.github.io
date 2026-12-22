@@ -2,6 +2,9 @@
 <div class="footer__extras footer__meta">
   <span class="footer__favicon-credit">
     Favicon: <a href="https://blog.peachandgoma.com/p/about.html" rel="noopener">Peach Cat</a> by Bu Jue Xiao Xiao.
+    {% if page.url == '/' %}
+      <a href="{{ '/images/internships/credits.txt' | relative_url }}">Logo credits</a>
+    {% endif %}
   </span>
 </div>
 <!-- end custom footer snippets -->

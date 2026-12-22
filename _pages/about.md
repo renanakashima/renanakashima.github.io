@@ -27,6 +27,30 @@ Outside the lab, you'll likely find me at an opera or classical music concert.
   {% include project-list.html items=site.portfolio summaries=site.data.project_summaries level=3 %}
 </section>
 
+<section class="home-projects" id="internships" aria-labelledby="internships-title">
+  <h2 id="internships-title">Internships</h2>
+  <div class="project-list">
+    {% for internship in site.data.internships %}
+      <article class="internship-entry">
+        <div class="internship-logo{% if internship.logo_theme %} internship-logo--{{ internship.logo_theme | escape }}{% endif %}">
+          <img src="{{ internship.logo | relative_url | escape }}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__meta">{{ internship.period | escape }} · {{ internship.location | escape }}</div>
+          <h3 class="project-card__title">{{ internship.company | escape }}</h3>
+          <div class="project-card__description">
+            <p><strong>{{ internship.role | escape }}</strong></p>
+            <ul class="internship-contributions">
+              {% for contribution in internship.contributions %}
+                <li>{{ contribution | escape }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
 
 <style>
 .page__content > p:last-of-type { margin-bottom: 0 !important; }

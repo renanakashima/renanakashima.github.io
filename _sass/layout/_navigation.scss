@@ -205,6 +205,31 @@
   .visible-links {
     display: table;
 
+    // The overflow menu measures link widths immediately on resize.
+    a {
+      transition-property: color;
+    }
+
+    .section-link {
+      font-weight: 500;
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .masthead__menu-item--lg {
+        padding-right: 0;
+      }
+
+      a {
+        margin: 0 clamp(0.2rem, calc(6vw - 1rem), 1rem);
+        font-size: clamp(0.8125rem, 4vw, 1rem);
+      }
+    }
+
     li {
       display: table-cell;
       vertical-align: middle;
