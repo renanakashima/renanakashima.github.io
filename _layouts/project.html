@@ -1,0 +1,21 @@
+---
+layout: archive
+---
+
+<article class="project-detail">
+  <p class="project-card__meta">{{ page.institution | escape }} · {{ page.year }}</p>
+  {% if page.collection == 'publications' and page.publication_authors %}
+    {% include publication-byline.html authors=page.publication_authors %}
+  {% endif %}
+  {% if page.award %}{{ page.award | markdownify }}{% endif %}
+  {{ page.excerpt | markdownify }}
+  {{ content }}
+  {% if page.link %}
+    <p><a href="{{ page.link | relative_url | escape }}">{{ page.link_label | escape }} →</a></p>
+  {% endif %}
+  {% if page.collection == 'publications' %}
+    <a href="{{ '/#publications' | relative_url }}">← Publications</a>
+  {% else %}
+    <a href="{{ '/#projects' | relative_url }}">← Projects</a>
+  {% endif %}
+</article>

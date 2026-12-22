@@ -1,0 +1,10 @@
+<div class="publication-byline">
+  {% for author in include.authors %}
+    {%- if author.mark == '*' -%}
+      {%- assign note = 'Corresponding author' -%}
+    {%- else -%}
+      {%- assign note = 'Authors marked ' | append: author.mark | append: ' contributed equally' -%}
+    {%- endif -%}
+    <span>{% if author.bold %}<strong>{% endif %}{{ author.name | escape }}{% if author.bold %}</strong>{% endif %}{% if author.mark %}<sup title="{{ note | escape }}" aria-label="{{ note | escape }}">{{ author.mark | escape }}</sup>{% endif %}</span>{% unless forloop.last %}, {% endunless %}
+  {% endfor %}
+</div>

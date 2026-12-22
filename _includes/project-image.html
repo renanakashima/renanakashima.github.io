@@ -1,0 +1,20 @@
+<div class="project-media">
+  {% capture images %}
+    <img src="{{ include.entry.image | relative_url | escape }}" alt="{{ include.entry.image_alt | default: include.entry.title | escape }}" loading="lazy" decoding="async">
+    {% if include.entry.comparison_image %}
+      <img src="{{ include.entry.comparison_image | relative_url | escape }}" alt="{{ include.entry.comparison_alt | escape }}" loading="lazy" decoding="async">
+    {% endif %}
+  {% endcapture %}
+  {% if include.thumbnail and include.entry.link %}
+    <a class="project-card__image" href="{{ include.entry.link | relative_url | escape }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">{{ images }}</a>
+  {% elsif include.thumbnail %}
+    <div class="project-card__image">{{ images }}</div>
+  {% else %}
+    {{ images }}
+  {% endif %}
+  {% if include.entry.venue_tag and include.entry.venue_url %}
+    <a class="venue-tag" href="{{ include.entry.venue_url | escape }}" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">✦</span> {{ include.entry.venue_tag | escape }}
+    </a>
+  {% endif %}
+</div>
